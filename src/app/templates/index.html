@@ -1,0 +1,130 @@
+{% extends "base.html" %} {% block title %}New Run{% endblock %} {% block content %}
+<div class="index-layout">
+    <div class="index-visual">
+        <div class="scene" id="scene"></div>
+    </div>
+
+    <div class="index-form">
+        <h1>New Run</h1>
+        <form action="{{ url_for('run.run') }}" method="post">
+            <div class="field">
+                <label for="dataset">Dataset</label>
+                <select id="dataset" name="dataset">
+                    {% for value, label in datasets %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="max_iter">Max Iterations</label>
+                <input type="number" id="max_iter" name="max_iter" value="300" min="1" />
+            </div>
+
+            <div class="field">
+                <label for="num_restarts">Restarts</label>
+                <input type="number" id="num_restarts" name="num_restarts" value="10" min="1" />
+            </div>
+
+            <div class="field">
+                <label for="missing_policy">Missing Values</label>
+                <select id="missing_policy" name="missing_policy">
+                    {% for value, label in missing_policies %}
+                    <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="seed">Seed</label>
+                <input type="number" id="seed" name="seed" value="42" min="0" />
+            </div>
+
+            <button type="submit" id="run-btn">Run</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const COLORS = ["#00d4aa", "#4C72B0", "#f5a623"];
+    const N = 28;
+    const K = 3;
+
+    const clusters = [
+        { cx: 0.25, cy: 0.35 },
+        { cx: 0.72, cy: 0.28 },
+        { cx: 0.52, cy: 0.72 },
+    ];
+
+    let points = [];
+
+    function rand(min, max) {
+        return min + Math.random() * (max - min);
+    }
+
+    function init() {
+        const scene = document.getElementById("scene");
+        scene.innerHTML = "";
+
+        points = Array.from({ length: N }, (_, i) => {
+            const el = document.createElement("div");
+            el.className = "point";
+            const size = 7 + Math.random() * 8;
+            el.style.cssText = `width:${size}px;height:${size}px;background:#666680;opacity:0.7;`;
+            el.style.left = rand(8, 92) + "%";
+            el.style.top = rand(8, 92) + "%";
+            scene.appendChild(el);
+            return { el, size, cluster: i % K };
+        });
+
+        clusters.forEach((c, i) => {
+            const el = document.createElement("div");
+            el.className = "centroid";
+            el.style.cssText = `width:16px;height:16px;border-color:${COLORS[i]};opacity:0;left:${c.cx * 100}%;top:${c.cy * 100}%;`;
+            c.el = el;
+            scene.appendChild(el);
+        });
+
+        setTimeout(cluster, 800);
+    }
+
+    function cluster() {
+        clusters.forEach((c) => {
+            c.el.style.opacity = "1";
+        });
+        points.forEach((p) => {
+            const c = clusters[p.cluster];
+            const spread = 0.14;
+            const tx = Math.max(4, Math.min(96, c.cx * 100 + rand(-spread, spread) * 100));
+            const ty = Math.max(4, Math.min(96, c.cy * 100 + rand(-spread, spread) * 100));
+            p.el.style.left = tx + "%";
+            p.el.style.top = ty + "%";
+            p.el.style.background = COLORS[p.cluster];
+            p.el.style.opacity = "0.85";
+        });
+        setTimeout(scatter, 3500);
+    }
+
+    function scatter() {
+        clusters.forEach((c) => {
+            c.el.style.opacity = "0";
+        });
+        points.forEach((p) => {
+            p.el.style.left = rand(8, 92) + "%";
+            p.el.style.top = rand(8, 92) + "%";
+            p.el.style.background = "#666680";
+            p.el.style.opacity = "0.6";
+            p.cluster = Math.floor(Math.random() * K);
+        });
+        setTimeout(cluster, 2500);
+    }
+
+    init();
+
+    document.querySelector("form").addEventListener("submit", function () {
+        const btn = document.getElementById("run-btn");
+        btn.disabled = true;
+        btn.textContent = "Running…";
+    });
+</script>
+{% endblock %}

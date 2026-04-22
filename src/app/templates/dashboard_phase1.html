@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block title %}K Selection{% endblock %} {% block content %}
+<h1>K Selection</h1>
+
+<div class="plot">
+    <img src="data:image/png;base64,{{ plot_ks }}" alt="Elbow and Silhouette plots" />
+</div>
+
+<form action="{{ url_for('run.artifacts') }}" method="post">
+    <div class="field">
+        <label for="k">Chosen k</label>
+        <select id="k" name="k">
+            {% for k in k_range %}
+            <option value="{{ k }}" {% if k=="optimal_k" %}selected{% endif %}>
+                {{ k }}{% if k == optimal_k %} (optimal){% endif %}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" id="artifacts-btn">Generate Artifacts</button>
+</form>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function () {
+        const btn = document.getElementById("artifacts-btn");
+        btn.disabled = true;
+        btn.textContent = "Generating…";
+    });
+</script>
+{% endblock %}

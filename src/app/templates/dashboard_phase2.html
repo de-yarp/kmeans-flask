@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block title %}Run {{ meta.run_id }}{% endblock %} {% block content %}
+<h1>Run Results</h1>
+
+<section class="meta">
+    <dl>
+        <dt>Dataset</dt>
+        <dd>{{ meta.ds_type }}</dd>
+
+        <dt>Chosen k</dt>
+        <dd>{{ meta.K_user }}</dd>
+
+        <dt>Optimal k</dt>
+        <dd>{{ meta.best_K }}</dd>
+
+        <dt>Max Iterations</dt>
+        <dd>{{ meta.max_iter }}</dd>
+
+        <dt>Restarts</dt>
+        <dd>{{ meta.num_restarts }}</dd>
+
+        <dt>Missing Policy</dt>
+        <dd>{{ meta.on_missing }}</dd>
+
+        <dt>Seed</dt>
+        <dd>{{ meta.seed }}</dd>
+
+        <dt>Timestamp</dt>
+        <dd>{{ meta.timestamp }}</dd>
+    </dl>
+</section>
+
+<section class="plots">
+    <div class="plot">
+        <h2>K Selection</h2>
+        <img src="{{ plot_ks }}" alt="Elbow and Silhouette" />
+    </div>
+
+    <div class="plot">
+        <h2>PCA Projection</h2>
+        <img src="{{ plot_pca }}" alt="PCA Scatter" />
+    </div>
+
+    <div class="plot">
+        <h2>Cluster Profiles</h2>
+        <img src="{{ plot_profiles }}" alt="Cluster Profiles Heatmap" />
+    </div>
+
+    <div class="plot">
+        <h2>Cluster Sizes</h2>
+        <img src="{{ plot_sizes }}" alt="Cluster Size Distribution" />
+    </div>
+</section>
+{% endblock %}

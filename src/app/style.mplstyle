@@ -1,0 +1,56 @@
+# ── Figure & Axes ────────────────────────────────────────────────────────────
+figure.facecolor:        "#13131a"
+figure.edgecolor:        "#13131a"
+figure.dpi:              130
+
+axes.facecolor:          "#13131a"
+axes.edgecolor:          "#2a2a38"
+axes.labelcolor:         "#e8e8f0"
+axes.titlecolor:         "#e8e8f0"
+axes.titlesize:          12
+axes.titleweight:        600
+axes.labelsize:          10
+axes.spines.top:         False
+axes.spines.right:       False
+axes.grid:               False
+
+# ── Grid ─────────────────────────────────────────────────────────────────────
+grid.color:              "#2a2a38"
+grid.linewidth:          0.8
+grid.alpha:              0.6
+
+# ── Ticks ────────────────────────────────────────────────────────────────────
+xtick.color:             "#a0a0b8"
+xtick.labelcolor:        "#a0a0b8"
+xtick.labelsize:         9
+ytick.color:             "#a0a0b8"
+ytick.labelcolor:        "#a0a0b8"
+ytick.labelsize:         9
+xtick.direction:         out
+ytick.direction:         out
+
+# ── Lines ────────────────────────────────────────────────────────────────────
+lines.linewidth:         2
+lines.markersize:        6
+
+# ── Color cycle ──────────────────────────────────────────────────────────────
+axes.prop_cycle: cycler('color', ['00d4aa', '4C72B0', 'f5a623', 'ff5f6d', 'a78bfa', '38bdf8', 'fb923c', '34d399', 'f472b6', 'facc15'])
+
+# ── Legend ───────────────────────────────────────────────────────────────────
+legend.facecolor:        "#1a1a24"
+legend.edgecolor:        "#2a2a38"
+legend.labelcolor:       "#e8e8f0"
+legend.fontsize:         9
+legend.title_fontsize:   9
+legend.framealpha:       1
+
+# ── Text ─────────────────────────────────────────────────────────────────────
+text.color:              "#e8e8f0"
+font.family:             sans-serif
+font.sans-serif:         Outfit, DejaVu Sans, Arial
+
+# ── Savefig ──────────────────────────────────────────────────────────────────
+savefig.facecolor:       "#13131a"
+savefig.edgecolor:       "#13131a"
+savefig.bbox:            tight
+savefig.pad_inches:      0.2

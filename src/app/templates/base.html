@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}K-means Explorer{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    </head>
+    <body>
+        <nav>
+            <span class="nav-logo">k<span class="accent">—</span>means</span>
+            <div class="nav-links">
+                <a href="{{ url_for('main.index') }}">New Run</a>
+                <a href="{{ url_for('history.history') }}">History</a>
+            </div>
+        </nav>
+
+        <main>{% block content %}{% endblock %}</main>
+    </body>
+</html>

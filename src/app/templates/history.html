@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title %}History{% endblock %} {% block content %}
+<h1>Run History</h1>
+
+{% if runs %}
+<table>
+    <thead>
+        <tr>
+            <th>Run ID</th>
+            <th>Dataset</th>
+            <th>k</th>
+            <th>Restarts</th>
+            <th>Max Iter</th>
+            <th>Missing Policy</th>
+            <th>Seed</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for run in runs %} {% set url = url_for('history.dashboard', run_id=run.run_id) %}
+        <tr class="run-row" onclick="window.location='{{ url }}'">
+            <td>{{ run.run_id }}</td>
+            <td>{{ run.ds_type }}</td>
+            <td>{{ run.K_user }}</td>
+            <td>{{ run.num_restarts }}</td>
+            <td>{{ run.max_iter }}</td>
+            <td>{{ run.on_missing }}</td>
+            <td>{{ run.seed }}</td>
+            <td>{{ run.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No runs yet.</p>
+{% endif %} {% endblock %}
