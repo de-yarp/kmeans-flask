@@ -74,19 +74,21 @@ class KMeans:
                 best_labels = cur_labels
                 best_inertia = cur_inertia
 
+            prev_labels = np.empty(cur_labels.shape, dtype=cur_labels.dtype)
             for _ in range(self.max_iter):
                 new_centroids = [0 for _ in range(self.K)]
                 for i in range(self.K):
                     new_centroids[i] = data[cur_labels == i].mean(axis=0)
                 cur_labels, outer_product = self._assign_features(new_centroids, data)
 
-                if np.array_equal(cur_labels, best_labels):
+                if np.array_equal(cur_labels, prev_labels):
                     break
                 cur_inertia = _get_inertia(outer_product, cur_labels)
                 if cur_inertia < best_inertia:
                     best_centroids = cur_centroids
                     best_labels = cur_labels
                     best_inertia = cur_inertia
+                prev_labels = cur_labels
 
         self.centroids = best_centroids
         self.labels = best_labels
